@@ -22,10 +22,24 @@ const damion = Damion({
   display: "swap",
 });
 
+// The live address. Set SITE_URL in Vercel when a custom domain is added.
+const siteUrl = process.env.SITE_URL || "https://tybrestaurant.vercel.app";
+
+const description =
+  "Shawarma, burgers, jollof spaghetti, noodles, fries, plantain, puff puff and chilled drinks from Talent Yummy Bite. See the menu and order now.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Talent Yummy Bite | Shawarma, Burgers, Meals & Sides",
-  description:
-    "Shawarma, burgers, jollof spaghetti, noodles, fries, plantain, puff puff and chilled drinks from Talent Yummy Bite. See the menu and order now.",
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Talent Yummy Bite",
+    title: "Talent Yummy Bite | Shawarma, Burgers, Meals & Sides",
+    description,
+    images: [{ url: "/img/logo.png", alt: "Talent Yummy Bite" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
