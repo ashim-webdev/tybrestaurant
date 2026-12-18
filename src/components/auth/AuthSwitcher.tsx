@@ -63,7 +63,7 @@ export default function AuthSwitcher({ next }: { next?: string }) {
       ref={refs[m]}
       inert={m !== mode}
       aria-hidden={m !== mode}
-      className="grid min-h-screen w-1/2 shrink-0 place-items-center px-5 py-8"
+      className="grid min-h-screen w-1/2 shrink-0 place-items-center px-5 pb-8 pt-[68px] sm:pb-10 sm:pt-24"
     >
       <div className="anim-auth w-full max-w-[420px]">
         <div className="rounded-[28px] bg-white px-7 pb-8 pt-6 shadow-[0_2px_20px_rgba(74,36,22,0.06)] sm:px-9">
@@ -80,7 +80,17 @@ export default function AuthSwitcher({ next }: { next?: string }) {
   );
 
   return (
-    <main className="overflow-hidden bg-[#F4F1EC]">
+    <main className="relative overflow-hidden bg-[#F4F1EC]">
+      {/* Stays put while the two pages slide past. */}
+      <Link
+        href="/"
+        className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-white py-2 pl-3 pr-4 text-[13px] font-extrabold uppercase tracking-wide text-cocoa shadow-[0_2px_10px_rgba(74,36,22,0.08)] transition hover:-translate-x-0.5 hover:shadow-[0_4px_14px_rgba(74,36,22,0.12)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-saffron/40 sm:left-6 sm:top-6"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back to home
+      </Link>
       <div
         className="flex w-[200%] items-start transition-[transform,height] motion-reduce:transition-none"
         style={{

@@ -99,3 +99,9 @@ body {
 @keyframes wa-ring { 0%, 70% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); } 100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } }
 .wa-ring { animation: wa-ring 3.2s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .wa-ring { animation: none; } }
+
+/* Smooth scrolling for in-page links (See the menu, Browse the menu, the
+   logo back to top). Next.js turns it off during page changes because the
+   <html> tag has data-scroll-behavior="smooth". */
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

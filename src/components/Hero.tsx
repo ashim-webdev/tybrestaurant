@@ -19,7 +19,15 @@
 import Image from "next/image";
 import Logo from "./Logo";
 import PriceBadge from "./PriceBadge";
-import { brand, featured } from "@/lib/menu";
+import OrderButton from "./cart/OrderButton";
+import { brand, categories, featured } from "@/lib/menu";
+
+// "Order now" adds the same Special Shawarma as its card in the menu.
+const shawarma = categories.find((c) => c.slug === "shawarma");
+const special = shawarma?.items.find((i) => i.slug === "special-shawarma");
+
+const orderClass =
+  "flex-1 whitespace-nowrap rounded-full bg-saffron px-4 py-3.5 text-center text-[13px] font-extrabold uppercase tracking-wide text-cocoa shadow-[0_3px_8px_rgba(240,166,58,0.35)] transition hover:-translate-y-0.5 hover:bg-saffron-deep lg:flex-none lg:px-[4.4cqw] lg:py-[1.7cqw] lg:text-[max(7px,1.6cqw)]";
 
 export default function Hero() {
   const f = featured;
@@ -43,7 +51,7 @@ export default function Hero() {
         />
 
         {/* Dish */}
-        <div className="anim-dish relative mx-auto mt-3 w-[min(94%,440px)] lg:absolute lg:left-[-2%] lg:top-[18%] lg:mt-0 lg:w-[53%]">
+        <div id="hero-dish" className="anim-dish relative mx-auto mt-3 w-[min(94%,440px)] lg:absolute lg:left-[-2%] lg:top-[18%] lg:mt-0 lg:w-[53%]">
           <Image
             src={f.image}
             alt="Special shawarma on a black tray with sauces, fries and cucumber"
@@ -76,12 +84,18 @@ export default function Hero() {
           </figure>
 
           <div className="mt-6 flex gap-3 lg:mt-[4.5cqw] lg:gap-[3cqw]">
-            <a
-              href="#order"
-              className="flex-1 whitespace-nowrap rounded-full bg-saffron px-4 py-3.5 text-center text-[13px] font-extrabold uppercase tracking-wide text-cocoa shadow-[0_3px_8px_rgba(240,166,58,0.35)] transition hover:-translate-y-0.5 hover:bg-saffron-deep lg:flex-none lg:px-[4.4cqw] lg:py-[1.7cqw] lg:text-[max(7px,1.6cqw)]"
-            >
-              Order now
-            </a>
+            {shawarma && special ? (
+              <OrderButton
+                item={special}
+                category={{ slug: shawarma.slug, title: shawarma.title }}
+                photoId="hero-dish"
+                className={orderClass}
+              />
+            ) : (
+              <a href="#shawarma" className={orderClass}>
+                Order now
+              </a>
+            )}
             <a
               href="#menu"
               className="flex-1 whitespace-nowrap rounded-full border border-saffron bg-white px-4 py-3.5 text-center text-[13px] font-extrabold uppercase tracking-wide text-cocoa transition hover:-translate-y-0.5 hover:bg-saffron/15 lg:flex-none lg:px-[4.4cqw] lg:py-[1.7cqw] lg:text-[max(7px,1.6cqw)]"

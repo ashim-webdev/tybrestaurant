@@ -52,6 +52,9 @@ export default function WhatsAppWidget({
     };
   }, []);
 
+  // The outer box is as big as the (hidden) card, so it lets taps through
+  // (pointer-events-none); only the button and the open card take them.
+
   // Close on Escape or a tap outside.
   useEffect(() => {
     if (!open) return;
@@ -70,7 +73,7 @@ export default function WhatsAppWidget({
   return (
     <div
       ref={root}
-      className={`fixed right-4 z-50 flex flex-col items-end sm:right-6 ${raised ? "bottom-[104px] lg:bottom-6" : "bottom-4 sm:bottom-6"}`}
+      className={`pointer-events-none fixed right-4 z-50 flex flex-col items-end sm:right-6 ${raised ? "bottom-[104px] lg:bottom-6" : "bottom-4 sm:bottom-6"}`}
     >
       {/* Chat card */}
       <div
@@ -79,8 +82,8 @@ export default function WhatsAppWidget({
         aria-label="Chat with us on WhatsApp"
         aria-hidden={!open}
         inert={!open}
-        className={`mb-3 w-[min(340px,calc(100vw-32px))] origin-bottom-right overflow-hidden rounded-[26px] bg-white shadow-[0_18px_50px_rgba(74,36,22,0.22)] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-90 opacity-0"
+        className={`mb-3 w-[min(340px,calc(100vw-32px))] origin-bottom-right overflow-hidden rounded-[26px] bg-white shadow-[0_18px_50px_rgba(74,36,22,0.22)] transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] [transition-property:opacity,transform,visibility] ${
+          open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "invisible translate-y-3 scale-90 opacity-0"
         }`}
       >
         <div className="flex items-center gap-3 bg-[#075E54] px-4 py-3.5 text-white">
@@ -154,7 +157,7 @@ export default function WhatsAppWidget({
           aria-expanded={open}
           aria-controls="wa-card"
           aria-label={open ? "Close WhatsApp chat" : "Chat with us on WhatsApp"}
-          className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_rgba(37,211,102,0.45)] transition hover:scale-105"
+          className="pointer-events-auto relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_22px_rgba(37,211,102,0.45)] transition hover:scale-105"
         >
           {!open && <span aria-hidden className="wa-ring absolute inset-0 rounded-full" />}
           <WhatsAppIcon className={`h-8 w-8 transition duration-300 ${open ? "rotate-90 scale-0" : ""}`} />
