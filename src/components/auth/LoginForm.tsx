@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import { login, type AuthState } from "@/app/(auth)/actions";
 import { AuthField, inputClass, submitClass } from "./AuthShell";
+import PasswordInput from "./PasswordInput";
 
 export default function LoginForm({ next }: { next?: string }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(login, {});
@@ -21,7 +22,7 @@ export default function LoginForm({ next }: { next?: string }) {
         />
       </AuthField>
       <AuthField label="Password">
-        <input name="password" type="password" required autoComplete="current-password" className={`${inputClass} ${border}`} />
+        <PasswordInput name="password" required autoComplete="current-password" className={`${inputClass} ${border}`} />
       </AuthField>
       {state.error && (
         <p role="alert" className="text-sm font-semibold text-red-700">

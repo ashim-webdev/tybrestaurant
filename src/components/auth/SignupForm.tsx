@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import { signup, type AuthState } from "@/app/(auth)/actions";
 import { AuthField, inputClass, submitClass } from "./AuthShell";
+import PasswordInput from "./PasswordInput";
 
 export default function SignupForm() {
   const [state, action, pending] = useActionState<AuthState, FormData>(signup, {});
@@ -20,7 +21,7 @@ export default function SignupForm() {
         <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required defaultValue={v.phone} placeholder="0801 234 5678" className={`${inputClass} ${border(f.phone)}`} />
       </AuthField>
       <AuthField label="Password" error={f.password} hint="At least 8 characters.">
-        <input name="password" type="password" required minLength={8} autoComplete="new-password" className={`${inputClass} ${border(f.password)}`} />
+        <PasswordInput name="password" required minLength={8} autoComplete="new-password" className={`${inputClass} ${border(f.password)}`} />
       </AuthField>
       {state.error && !Object.keys(f).length && (
         <p role="alert" className="text-sm font-semibold text-red-700">
