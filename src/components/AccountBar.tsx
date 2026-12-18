@@ -6,7 +6,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 
 const pill =
-  "rounded-full px-4 py-2 text-[13px] font-extrabold uppercase tracking-wide text-cocoa transition hover:-translate-y-0.5";
+  "rounded-full px-4 py-2 text-[13px] font-extrabold uppercase tracking-wide transition hover:-translate-y-0.5";
 
 export default async function AccountBar() {
   const user = await getCurrentUser();
@@ -16,23 +16,23 @@ export default async function AccountBar() {
         <>
           <span className="mr-1 hidden text-sm font-semibold text-cocoa/70 sm:inline">Hi, {user.name.split(" ")[0]}</span>
           {user.role === "admin" && (
-            <Link href="/admin" className={`${pill} bg-cocoa text-[#F6DDB5]`}>
+            <Link href="/admin" className={`${pill} bg-cocoa text-[#F6DDB5] hover:bg-cocoa/90`}>
               Admin
             </Link>
           )}
-          <Link href="/orders" className={`${pill} hover:bg-white`}>
+          <Link href="/orders" className={`${pill} text-cocoa hover:bg-white`}>
             My orders
           </Link>
-          <Link href="/account" className={`${pill} border border-saffron bg-white`}>
+          <Link href="/account" className={`${pill} border border-saffron bg-white text-cocoa`}>
             My account
           </Link>
         </>
       ) : (
         <>
-          <Link href="/login" className={`${pill} hover:bg-white`}>
+          <Link href="/login" className={`${pill} text-cocoa hover:bg-white`}>
             Log in
           </Link>
-          <Link href="/signup" className={`${pill} bg-saffron shadow-[0_3px_8px_rgba(240,166,58,0.35)] hover:bg-saffron-deep`}>
+          <Link href="/signup" className={`${pill} bg-saffron text-cocoa shadow-[0_3px_8px_rgba(240,166,58,0.35)] hover:bg-saffron-deep`}>
             Sign up
           </Link>
         </>
